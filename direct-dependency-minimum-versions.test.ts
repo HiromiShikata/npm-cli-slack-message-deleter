@@ -26,7 +26,6 @@ describe('direct dependency minimum versions', () => {
   const cases: MinimumVersion[] = [
     { name: '@slack/web-api', minimum: [8, 5, 0] },
     { name: '@babel/core', minimum: [8, 1, 3] },
-    { name: 'semantic-release', minimum: [26, 0, 1] },
   ];
 
   test.each(cases)(

@@ -1,3 +1,14 @@
+## [1.0.17](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.16...v1.0.17) (2026-11-29)
+
+
+### Bug Fixes
+
+* **deps:** open high-severity Dependabot alert: undici TLS certificate validation bypass ([#371](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/issues/371)) ([88d0e4d](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/88d0e4d9d1a0d7ca8966a38a9c3defdd1b9b8c2e)), closes [hi#severity](https://github.com/hi/issues/severity)
+* **deps:** update dependency commander to v15 ([70c27e4](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/70c27e4643289d4b6106f1c246aba52fa9c93e41))
+* **deps:** update dependency commander to v15 ([#269](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/issues/269)) ([a5ea3db](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/a5ea3db5cec1540bae54965d92fcf4c76d4bd468))
+* **deps:** update Handlebars and remove http-cache-semantics from production install ([#363](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/issues/363)) ([f35eca9](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/f35eca9e2c0dcf916efd38bc1ea5d827925a32b0))
+* **deps:** update semantic-release monorepo ([579e5c6](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/579e5c6c6c8e53a9f67bda2e691e2e43b9025b24))
+
 ## [1.0.16](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.15...v1.0.16) (2025-09-13)
 
 

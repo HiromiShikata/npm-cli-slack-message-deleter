@@ -1,3 +1,10 @@
+## [1.0.18](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.17...v1.0.18) (2026-11-29)
+
+
+### Bug Fixes
+
+* **ci:** stop persisting write token during format install ([#403](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/issues/403)) ([608e6e0](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/608e6e057d423f8f406420de56feb8fd09f89870))
+
 ## [1.0.17](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.16...v1.0.17) (2026-11-29)
 
 

@@ -1,3 +1,10 @@
+## [1.0.19](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.18...v1.0.19) (2026-11-29)
+
+
+### Bug Fixes
+
+* **ci:** refuse formatter patches that touch .github ([#406](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/issues/406)) ([001dd73](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/001dd738caaf64d97c87ca11bbfc393d52042275))
+
 ## [1.0.18](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.17...v1.0.18) (2026-11-29)
 
 

@@ -7,8 +7,13 @@ concurrency:
   group: test-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+permissions: {}
+
 jobs:
   test:
+    timeout-minutes: 7
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
 
     steps:

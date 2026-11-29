@@ -9,6 +9,7 @@ concurrency:
 jobs:
   format:
     runs-on: ubuntu-latest
+    timeout-minutes: 7
     permissions:
       contents: read
     steps:
@@ -38,6 +39,7 @@ jobs:
     needs: format
     if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 7
     permissions:
       contents: write
     steps:

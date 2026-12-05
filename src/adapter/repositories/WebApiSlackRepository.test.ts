@@ -119,6 +119,22 @@ describe('WebApiSlackRepository', () => {
       });
     });
 
+    test('RejectsRepeatedReplyCursor', async () => {
+      mockConversationsReplies.mockResolvedValue({
+        messages: [],
+        response_metadata: { next_cursor: 'repeated-cursor' },
+      });
+      const repository = new WebApiSlackRepository('token');
+
+      await expect(
+        repository.deleteMessage(
+          'channel',
+          '1600000000.000000',
+          new Date('2020-09-13T12:26:40.500Z'),
+        ),
+      ).rejects.toThrow('RepeatedHistoryCursor');
+    });
+
     test('ContinuesDeletingRepliesWhenReplyIsNotFound', async () => {
       mockConversationsReplies.mockResolvedValue({
         messages: [{ ts: '1599999999.000000' }, { ts: '1599999998.000000' }],

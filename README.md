@@ -59,6 +59,12 @@ npx -y slack-message-deleter -t xoxp-your-user-oauth-token-here -c CFNN90G07 -m 
 
 Replace `xoxp-your-user-oauth-token-here` with your actual User OAuth Token.
 
+## Usage notes
+
+- The `-m` or `--minutes` option must be a non-negative number.
+- Thread replies newer than the threshold are kept.
+- All history pages are processed.
+
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md)

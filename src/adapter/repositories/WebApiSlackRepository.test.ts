@@ -119,6 +119,52 @@ describe('WebApiSlackRepository', () => {
       });
     });
 
+    test('ContinuesDeletingRepliesWhenReplyIsNotFound', async () => {
+      mockConversationsReplies.mockResolvedValue({
+        messages: [{ ts: '1599999999.000000' }, { ts: '1599999998.000000' }],
+      });
+      mockChatDelete.mockImplementation(({ ts }: { ts: string }) =>
+        ts === '1599999999.000000'
+          ? Promise.reject(new Error('message_not_found'))
+          : Promise.resolve({ ok: true }),
+      );
+      const repository = new WebApiSlackRepository('token');
+
+      await expect(
+        repository.deleteMessage(
+          'channel',
+          '1600000000.000000',
+          new Date('2020-09-13T12:26:40.500Z'),
+        ),
+      ).resolves.toBeUndefined();
+      expect(mockChatDelete).toHaveBeenCalledWith({
+        channel: 'channel',
+        ts: '1599999998.000000',
+      });
+    });
+
+    test('RejectsReplyDeleteErrors', async () => {
+      mockConversationsReplies.mockResolvedValue({
+        messages: [{ ts: '1599999999.000000' }],
+      });
+      mockChatDelete.mockImplementation(({ ts }: { ts: string }) =>
+        ts === '1599999999.000000'
+          ? Promise.reject(new Error('ratelimited'))
+          : Promise.resolve({ ok: true }),
+      );
+      const repository = new WebApiSlackRepository('token');
+
+      await expect(
+        repository.deleteMessage(
+          'channel',
+          '1600000000.000000',
+          new Date('2020-09-13T12:26:40.500Z'),
+        ),
+      ).rejects.toThrow(
+        'FailedToDeleteMessage: 1599999999.000000. Error: ratelimited',
+      );
+    });
+
     test('IgnoresMessageNotFound', async () => {
       mockChatDelete.mockRejectedValue(new Error('message_not_found'));
       const repository = new WebApiSlackRepository('token');

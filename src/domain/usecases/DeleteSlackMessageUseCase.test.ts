@@ -149,6 +149,91 @@ describe('DeleteOldMessagesUseCase', () => {
       );
       expect(mockSlackRepository.deleteMessage).toHaveBeenCalledTimes(4);
     });
+
+    test('PassesThresholdToDeleteMessage', async () => {
+      jest.useFakeTimers();
+      jest.setSystemTime(new Date('2026-12-05T00:00:00.000Z'));
+      const input = { channelId: 'channel7', minutesAgo: 30 };
+      const message = { ts: '1796425200.000000' };
+      const { useCase, mockSlackRepository } =
+        createUseCaseAndMockRepositories();
+      mockSlackRepository.joinChannel.mockResolvedValue(undefined);
+      mockSlackRepository.getMessages.mockResolvedValue({
+        messages: [message],
+        nextCursor: undefined,
+      });
+
+      await useCase.execute(input);
+
+      expect(mockSlackRepository.deleteMessage).toHaveBeenCalledWith(
+        input.channelId,
+        message.ts,
+        new Date('2026-12-04T23:30:00.000Z'),
+      );
+      jest.useRealTimers();
+    });
+
+    test.each([-1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
+      'RejectsInvalidMinutesAgo',
+      async (minutesAgo) => {
+        const { useCase, mockSlackRepository } =
+          createUseCaseAndMockRepositories();
+
+        await expect(
+          useCase.execute({ channelId: 'channel8', minutesAgo }),
+        ).rejects.toThrow('InvalidMinutesAgo');
+        expect(mockSlackRepository.joinChannel).not.toHaveBeenCalled();
+        expect(mockSlackRepository.getMessages).not.toHaveBeenCalled();
+        expect(mockSlackRepository.deleteMessage).not.toHaveBeenCalled();
+      },
+    );
+
+    test('AllowsZeroMinutesAgo', async () => {
+      jest.useFakeTimers();
+      jest.setSystemTime(new Date('2026-12-05T00:00:00.000Z'));
+      const { useCase, mockSlackRepository } =
+        createUseCaseAndMockRepositories();
+      mockSlackRepository.joinChannel.mockResolvedValue(undefined);
+      mockSlackRepository.getMessages.mockResolvedValue({
+        messages: [],
+        nextCursor: undefined,
+      });
+
+      await expect(
+        useCase.execute({ channelId: 'channel9', minutesAgo: 0 }),
+      ).resolves.toEqual({ deletedCount: 0, joinedChannel: true });
+      jest.useRealTimers();
+    });
+
+    test('ProcessesMoreThanTwentyPages', async () => {
+      const { useCase, mockSlackRepository } =
+        createUseCaseAndMockRepositories();
+      mockSlackRepository.joinChannel.mockResolvedValue(undefined);
+      for (let page = 0; page < 25; page++) {
+        mockSlackRepository.getMessages.mockResolvedValueOnce({
+          messages: [],
+          nextCursor: page === 24 ? undefined : `cursor-${page + 1}`,
+        });
+      }
+
+      await useCase.execute({ channelId: 'channel10', minutesAgo: 0 });
+
+      expect(mockSlackRepository.getMessages).toHaveBeenCalledTimes(25);
+    });
+
+    test('RejectsRepeatedHistoryCursor', async () => {
+      const { useCase, mockSlackRepository } =
+        createUseCaseAndMockRepositories();
+      mockSlackRepository.joinChannel.mockResolvedValue(undefined);
+      mockSlackRepository.getMessages.mockResolvedValue({
+        messages: [],
+        nextCursor: 'repeated-cursor',
+      });
+
+      await expect(
+        useCase.execute({ channelId: 'channel11', minutesAgo: 0 }),
+      ).rejects.toThrow('RepeatedHistoryCursor');
+    });
   });
 });
 

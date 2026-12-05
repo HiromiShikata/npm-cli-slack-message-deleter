@@ -118,6 +118,9 @@ export class WebApiSlackRepository implements SlackRepository {
       await this.client.chat.delete({ channel: channelId, ts });
     } catch (error) {
       if (error instanceof Error) {
+        if (error.message.includes('message_not_found')) {
+          return;
+        }
         throw new Error(
           `FailedToDeleteMessage: ${ts}. Error: ${error.message}`,
         );

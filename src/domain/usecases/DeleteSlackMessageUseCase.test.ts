@@ -173,20 +173,22 @@ describe('DeleteOldMessagesUseCase', () => {
       jest.useRealTimers();
     });
 
-    test.each([-1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
-      'RejectsInvalidMinutesAgo',
-      async (minutesAgo) => {
-        const { useCase, mockSlackRepository } =
-          createUseCaseAndMockRepositories();
+    test.each([
+      -1,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      Number.NEGATIVE_INFINITY,
+    ])('RejectsInvalidMinutesAgo', async (minutesAgo) => {
+      const { useCase, mockSlackRepository } =
+        createUseCaseAndMockRepositories();
 
-        await expect(
-          useCase.execute({ channelId: 'channel8', minutesAgo }),
-        ).rejects.toThrow('InvalidMinutesAgo');
-        expect(mockSlackRepository.joinChannel).not.toHaveBeenCalled();
-        expect(mockSlackRepository.getMessages).not.toHaveBeenCalled();
-        expect(mockSlackRepository.deleteMessage).not.toHaveBeenCalled();
-      },
-    );
+      await expect(
+        useCase.execute({ channelId: 'channel8', minutesAgo }),
+      ).rejects.toThrow('InvalidMinutesAgo');
+      expect(mockSlackRepository.joinChannel).not.toHaveBeenCalled();
+      expect(mockSlackRepository.getMessages).not.toHaveBeenCalled();
+      expect(mockSlackRepository.deleteMessage).not.toHaveBeenCalled();
+    });
 
     test('AllowsZeroMinutesAgo', async () => {
       jest.useFakeTimers();

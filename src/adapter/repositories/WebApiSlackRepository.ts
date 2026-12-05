@@ -35,7 +35,7 @@ export class WebApiSlackRepository implements SlackRepository {
   async deleteMessage(
     channelId: string,
     ts: string,
-    repliesOlderThan: Date = new Date(Number.MAX_SAFE_INTEGER),
+    repliesOlderThan: Date,
   ): Promise<void> {
     try {
       await this.client.chat.delete({
@@ -98,10 +98,7 @@ export class WebApiSlackRepository implements SlackRepository {
       for (const reply of replies) {
         if (
           reply.ts !== threadTs &&
-          (new Date(parseFloat(reply.ts) * 1000) < repliesOlderThan ||
-            (repliesOlderThan < new Date(parseFloat(threadTs) * 1000) &&
-              new Date(parseFloat(reply.ts) * 1000) <
-                new Date(parseFloat(threadTs) * 1000)))
+          new Date(parseFloat(reply.ts) * 1000) < repliesOlderThan
         ) {
           await this.deleteReply(channelId, reply.ts);
         }

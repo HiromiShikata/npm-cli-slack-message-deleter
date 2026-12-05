@@ -92,7 +92,7 @@ describe('WebApiSlackRepository', () => {
       await repository.deleteMessage(
         'channel',
         '1600000000.000000',
-        new Date('2020-09-13T12:00:00.500Z'),
+        new Date('2020-09-13T12:26:40.500Z'),
       );
 
       expect(mockConversationsReplies).toHaveBeenNthCalledWith(1, {
@@ -164,9 +164,15 @@ describe('WebApiSlackRepository', () => {
   describe('joinChannel', () => {
     test.each([
       ['already_in_channel', undefined],
-      ['channel_not_found', 'CannotJoinChannel: channel. ChannelNotFoundOrPrivate'],
+      [
+        'channel_not_found',
+        'CannotJoinChannel: channel. ChannelNotFoundOrPrivate',
+      ],
       ['is_private', 'CannotJoinChannel: channel. ChannelNotFoundOrPrivate'],
-      ['permission_denied', 'FailedToJoinChannel: channel. Error: permission_denied'],
+      [
+        'permission_denied',
+        'FailedToJoinChannel: channel. Error: permission_denied',
+      ],
     ])('HandlesJoinErrors', async (errorMessage, expectedError) => {
       mockConversationsJoin.mockRejectedValue(new Error(errorMessage));
       const repository = new WebApiSlackRepository('token');

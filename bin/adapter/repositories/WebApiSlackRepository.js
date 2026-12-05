@@ -20,39 +20,52 @@ class WebApiSlackRepository {
             nextCursor: result.response_metadata?.next_cursor,
         };
     }
-    async deleteMessage(channelId, ts) {
+    async deleteMessage(channelId, ts, repliesOlderThan) {
         try {
             await this.client.chat.delete({
                 channel: channelId,
                 ts: ts,
             });
-            await this.deleteThreadReplies(channelId, ts);
         }
         catch (error) {
             if (error instanceof Error) {
                 if (error.message.includes('message_not_found')) {
-                    await this.deleteThreadReplies(channelId, ts);
+                    await this.deleteThreadReplies(channelId, ts, repliesOlderThan);
                     return;
                 }
                 throw new Error(`FailedToDeleteMessage: ${ts}. Error: ${error.message}`);
             }
             throw new Error(`FailedToDeleteMessage: ${ts}. UnknownError`);
         }
+        await this.deleteThreadReplies(channelId, ts, repliesOlderThan);
     }
-    async deleteThreadReplies(channelId, threadTs) {
+    async deleteThreadReplies(channelId, threadTs, repliesOlderThan) {
         try {
-            const repliesResult = await this.client.conversations.replies({
-                channel: channelId,
-                ts: threadTs,
-            });
-            if ('messages' in repliesResult &&
-                Array.isArray(repliesResult.messages) &&
-                repliesResult.messages.length > 1) {
-                const threadMessages = repliesResult.messages.slice(1);
-                for (const threadMessage of threadMessages) {
-                    if ('ts' in threadMessage && typeof threadMessage.ts === 'string') {
-                        await this.deleteMessage(channelId, threadMessage.ts);
-                    }
+            const replies = [];
+            let cursor;
+            while (true) {
+                const repliesResult = await this.client.conversations.replies({
+                    channel: channelId,
+                    ts: threadTs,
+                    ...(cursor ? { cursor } : {}),
+                });
+                if ('messages' in repliesResult &&
+                    Array.isArray(repliesResult.messages)) {
+                    replies.push(...repliesResult.messages.filter((message) => 'ts' in message && typeof message.ts === 'string'));
+                }
+                const nextCursor = repliesResult.response_metadata?.next_cursor;
+                if (!nextCursor) {
+                    break;
+                }
+                if (nextCursor === cursor) {
+                    throw new Error('RepeatedHistoryCursor');
+                }
+                cursor = nextCursor;
+            }
+            for (const reply of replies) {
+                if (reply.ts !== threadTs &&
+                    new Date(parseFloat(reply.ts) * 1000) < repliesOlderThan) {
+                    await this.deleteReply(channelId, reply.ts);
                 }
             }
         }
@@ -63,6 +76,20 @@ class WebApiSlackRepository {
                 }
             }
             throw error;
+        }
+    }
+    async deleteReply(channelId, ts) {
+        try {
+            await this.client.chat.delete({ channel: channelId, ts });
+        }
+        catch (error) {
+            if (error instanceof Error) {
+                if (error.message.includes('message_not_found')) {
+                    return;
+                }
+                throw new Error(`FailedToDeleteMessage: ${ts}. Error: ${error.message}`);
+            }
+            throw new Error(`FailedToDeleteMessage: ${ts}. UnknownError`);
         }
     }
     async joinChannel(channelId) {

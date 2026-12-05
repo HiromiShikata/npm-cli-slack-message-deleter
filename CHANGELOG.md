@@ -1,3 +1,10 @@
+## [1.0.20](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.19...v1.0.20) (2026-12-05)
+
+
+### Bug Fixes
+
+* keep new thread replies, paginate replies and history, reject negative minutes ([#421](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/issues/421)) ([874c3da](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/874c3da0c9f1ac0232f8ab9d7be3c7360b0892ce))
+
 ## [1.0.19](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.18...v1.0.19) (2026-11-29)
 
 

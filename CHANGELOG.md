@@ -1,3 +1,10 @@
+## [1.0.22](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.21...v1.0.22) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** bump cross-spawn to 7.1.1 for GHSA-w3gc-668g-rf8f ([#424](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/issues/424)) ([c71ae11](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/c71ae11070d9cf63fdd9bd99e78f27dfb9999e44))
+
 ## [1.0.21](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.20...v1.0.21) (2026-12-05)
 
 

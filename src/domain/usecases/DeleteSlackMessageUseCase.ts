@@ -8,10 +8,12 @@ export class DeleteOldMessagesUseCase {
     joinedChannel: boolean;
   }> {
     const { channelId, minutesAgo } = input;
+    if (minutesAgo < 0 || !Number.isFinite(minutesAgo)) {
+      throw new Error('InvalidMinutesAgo');
+    }
     const thresholdTimestamp = new Date(Date.now() - minutesAgo * 60 * 1000);
     let cursor: string | undefined;
     let deletedCount = 0;
-    const maxIteration = 20;
 
     let joinedChannel = false;
     try {
@@ -23,7 +25,7 @@ export class DeleteOldMessagesUseCase {
       );
     }
 
-    for (let i = 0; i < maxIteration; i++) {
+    while (true) {
       const { messages, nextCursor } = await this.slackRepository.getMessages(
         channelId,
         cursor,
@@ -32,13 +34,20 @@ export class DeleteOldMessagesUseCase {
       for (const message of messages) {
         const messageTimestamp = new Date(parseInt(message.ts) * 1000);
         if (messageTimestamp < thresholdTimestamp) {
-          await this.slackRepository.deleteMessage(channelId, message.ts);
+          await this.slackRepository.deleteMessage(
+            channelId,
+            message.ts,
+            thresholdTimestamp,
+          );
           deletedCount++;
         }
       }
 
       if (!nextCursor) {
         break;
+      }
+      if (nextCursor === cursor) {
+        throw new Error('RepeatedHistoryCursor');
       }
       cursor = nextCursor;
     }

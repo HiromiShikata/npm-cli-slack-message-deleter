@@ -41,7 +41,7 @@ describe('WebApiSlackRepository', () => {
       resultPostMessageWithThread.ts,
     );
     for (const message of resultMessages.messages) {
-      await slackRepository.deleteMessage(channel, message.ts);
+      await slackRepository.deleteMessage(channel, message.ts, new Date());
     }
     const resultMessagesAfterDelete =
       await slackRepository.getMessages(channel);

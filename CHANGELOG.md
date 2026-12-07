@@ -1,3 +1,10 @@
+## [1.0.24](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.23...v1.0.24) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump minimatch to 11.0.10 ([#429](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/issues/429)) ([657dc52](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/657dc52b295eb16db08393e87402b34eae730214))
+
 ## [1.0.22](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.21...v1.0.22) (2026-12-05)
 
 

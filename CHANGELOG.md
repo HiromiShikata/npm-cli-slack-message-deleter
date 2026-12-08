@@ -1,3 +1,10 @@
+## [1.0.25](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.24...v1.0.25) (2026-12-08)
+
+
+### Bug Fixes
+
+* **ci:** stop force-pushing the release commit to main in the publish workflow ([#432](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/issues/432)) ([247b572](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/commit/247b57299645842ff6c2206905b323e7d9e6c45d))
+
 ## [1.0.24](https://github.com/HiromiShikata/npm-cli-slack-message-deleter/compare/v1.0.23...v1.0.24) (2026-12-07)
 
 
